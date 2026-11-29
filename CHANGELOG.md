@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.11 - 2026-11-29
+
+- Make a requested slideshow at once on an account with a plan: pick the template that fits best for `reelsfarm_prepare_recreate_slideshow`, or write the slides the user describes. Without a plan, show templates and say that making one needs a plan.
+- Matches the ReelsFarm MCP 3.18.0 server text of 2026-11-29: example tools are for ideas, and for make requests on accounts without a plan.
+
 ## 1.0.10 - 2026-11-25
 
 - Match ReelsFarm MCP 3.18.0 and contract `2026-11-25.1`.
