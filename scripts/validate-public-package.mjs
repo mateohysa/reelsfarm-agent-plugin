@@ -16,7 +16,7 @@ const expectedBinaryFiles = new Set([
   'assets/product-studio.png',
   'assets/slideshows.png',
   'assets/ugc-videos.png',
-  'claude/icon.png',
+  'claude/.claude-plugin/icon.png',
 ]);
 // Claude installs only the claude/ folder, so it carries its own skills. Anthropic's directory does not list
 // AI image, video or audio generation, so the Claude plugin has only the slideshow and publishing skills and
@@ -27,7 +27,7 @@ const expectedClaudeFiles = [
   '.mcp.json',
   'LICENSE',
   'README.md',
-  'icon.png',
+  '.claude-plugin/icon.png',
   ...expectedClaudeSkills.map((skill) => `skills/${skill}/SKILL.md`),
 ].map((file) => `claude/${file}`);
 const directoryEndpoint = 'https://mcp.reelsfarm.com/plugin/mcp';
@@ -101,7 +101,7 @@ function findForbiddenText(source, relative) {
 }
 
 // The Claude icon is the same 500 px rounded logo as the ChatGPT listing and the MCP server icon.
-const minimumImageSize = (relative) => (relative === 'claude/icon.png' ? 500 : 512);
+const minimumImageSize = (relative) => (relative === 'claude/.claude-plugin/icon.png' ? 500 : 512);
 
 function validatePng(bytes, relative) {
   const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
@@ -141,7 +141,7 @@ const plugin = JSON.parse(await fs.readFile(path.join(root, 'plugin.json'), 'utf
 const portableMcp = JSON.parse(await fs.readFile(path.join(root, 'mcp.json'), 'utf8'));
 const vendorMcp = JSON.parse(await fs.readFile(path.join(root, '.mcp.json'), 'utf8'));
 assert.equal(plugin.name, 'reelsfarm');
-assert.equal(plugin.version, '1.0.12');
+assert.equal(plugin.version, '1.0.13');
 assert.equal(plugin.license, 'MIT');
 assert.deepEqual(plugin.extensions?.['com.openai']?.interface?.capabilities, ['Read', 'Write']);
 assert.equal(plugin.extensions?.['com.openai']?.interface?.category, 'Productivity');
@@ -225,7 +225,7 @@ assert.deepEqual(
 assert.equal(claudePlugin.name, plugin.name);
 assert.equal(claudePlugin.version, plugin.version);
 assert.equal(claudePlugin.license, plugin.license);
-assert.equal(claudePlugin.icon, './icon.png');
+assert.equal(claudePlugin.icon, './.claude-plugin/icon.png');
 assert.deepEqual(claudeMcp, { mcpServers: { reelsfarm: { type: 'http', url: claudeEndpoint } } });
 assert.equal(
   await fs.readFile(path.join(root, 'claude', 'LICENSE'), 'utf8'),

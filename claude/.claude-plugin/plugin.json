@@ -1,7 +1,7 @@
 {
   "name": "reelsfarm",
   "displayName": "ReelsFarm",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Write, design and export slideshows with ReelsFarm, then schedule or publish approved posts to your connected social accounts.",
   "author": {
     "name": "ReelsFarm",
@@ -18,7 +18,7 @@
     "scheduling",
     "publishing"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://reelsfarm.com/mcp",
   "supportUrl": "https://github.com/mateohysa/reelsfarm-agent-plugin/issues",
   "privacyPolicyUrl": "https://reelsfarm.com/privacy",

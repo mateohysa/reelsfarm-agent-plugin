@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.13 - 2026-12-04
+
+- The Claude plugin icon moves to `claude/.claude-plugin/icon.png`, where the Claude plugin directory looks for it. The icon itself does not change.
+
 ## 1.0.12 - 2026-12-04
 
 - The Claude plugin connects to the new endpoint `https://mcp.reelsfarm.com/claude/mcp`. It serves the ReelsFarm MCP 3.19.0 directory tools without AI image, video, and audio generation, automations, and slideshow formats, because Anthropic's Software Directory Policy does not list such tools.
