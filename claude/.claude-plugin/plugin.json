@@ -1,8 +1,8 @@
 {
   "name": "reelsfarm",
   "displayName": "ReelsFarm",
-  "version": "1.0.11",
-  "description": "Create AI avatar images, product photos, UGC videos, and slideshows with ReelsFarm, then schedule approved posts to your connected social accounts.",
+  "version": "1.0.12",
+  "description": "Write, design and export slideshows with ReelsFarm, then schedule or publish approved posts to your connected social accounts.",
   "author": {
     "name": "ReelsFarm",
     "url": "https://reelsfarm.com"
@@ -12,12 +12,11 @@
   "license": "MIT",
   "keywords": [
     "reelsfarm",
-    "ugc",
     "social-media",
     "content-creation",
-    "video",
     "slideshow",
-    "scheduling"
+    "scheduling",
+    "publishing"
   ],
   "icon": "./icon.png",
   "documentationUrl": "https://reelsfarm.com/mcp",

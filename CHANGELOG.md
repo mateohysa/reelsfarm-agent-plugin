@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.12 - 2026-12-04
+
+- The Claude plugin connects to the new endpoint `https://mcp.reelsfarm.com/claude/mcp`. It serves the ReelsFarm MCP 3.19.0 directory tools without AI image, video, and audio generation, automations, and slideshow formats, because Anthropic's Software Directory Policy does not list such tools.
+- The Claude plugin keeps the slideshow and publishing skills, without the steps for the tools it does not have. The avatar, product scene, and UGC video skills stay in the root plugin and the ChatGPT app.
+- Targets ReelsFarm MCP 3.19.0 and contract `2026-12-03.1`. On the directory endpoints a prepare tool only prepares, and a card in the chat shows the cost, starts the job with one button and shows the result.
+- The skills of the root plugin and the ChatGPT app do not change.
+
 ## 1.0.11 - 2026-11-29
 
 - Make a requested slideshow at once on an account with a plan: pick the template that fits best for `reelsfarm_prepare_recreate_slideshow`, or write the slides the user describes. Without a plan, show templates and say that making one needs a plan.

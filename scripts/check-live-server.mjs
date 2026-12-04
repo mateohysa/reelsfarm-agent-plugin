@@ -8,6 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = (process.env.REELSFARM_MCP_ORIGIN || 'https://mcp.reelsfarm.com').replace(/\/+$/, '');
 const endpoint = `${origin}/mcp`;
 const directoryEndpoint = `${origin}/plugin/mcp`;
+const claudeEndpoint = `${origin}/claude/mcp`;
 const publicUrls = [
   'https://reelsfarm.com/mcp',
   'https://reelsfarm.com/privacy',
@@ -16,10 +17,12 @@ const publicUrls = [
 ];
 
 // Each endpoint serves its own tool set and publishes its own card. /plugin/mcp serves the version the
-// ChatGPT and Claude directories reviewed, so it is usually behind /mcp; the cards never have to match.
+// ChatGPT directory reviewed, so it is usually behind /mcp; the cards never have to match. /claude/mcp serves the
+// same version without the AI image, video and audio generation tools, for Anthropic's directory.
 const endpoints = new Map([
   [endpoint, { card: `${origin}/.well-known/mcp/server-card.json`, metadata: `${origin}/.well-known/oauth-protected-resource` }],
   [directoryEndpoint, { card: `${origin}/.well-known/mcp/plugin/server-card.json`, metadata: `${origin}/.well-known/oauth-protected-resource/plugin/mcp` }],
+  [claudeEndpoint, { card: `${origin}/.well-known/mcp/claude/server-card.json`, metadata: `${origin}/.well-known/oauth-protected-resource/claude/mcp` }],
 ]);
 
 // Every listing built from this repo, the endpoint it connects to, and the skills it ships.
@@ -146,4 +149,4 @@ for (const [url, { metadata: metadataUrl }] of endpoints) {
   assert.equal((await metadataResponse.json()).resource, url, `${metadataUrl} must name ${url} as its resource`);
 }
 
-console.log(`Verified ${listings.length} listings on their own endpoints, tool annotations and schemas, and OAuth challenge behavior on both endpoints.`);
+console.log(`Verified ${listings.length} listings on their own endpoints, tool annotations and schemas, and OAuth challenge behavior on all ${endpoints.size} endpoints.`);

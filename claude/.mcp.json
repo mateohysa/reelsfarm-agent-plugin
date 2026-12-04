@@ -2,7 +2,7 @@
   "mcpServers": {
     "reelsfarm": {
       "type": "http",
-      "url": "https://mcp.reelsfarm.com/plugin/mcp"
+      "url": "https://mcp.reelsfarm.com/claude/mcp"
     }
   }
 }

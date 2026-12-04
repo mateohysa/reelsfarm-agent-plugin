@@ -18,7 +18,7 @@ The package includes five guided workflows:
 
 The client opens the ReelsFarm OAuth flow when you connect. Do not add API keys, headers, or local environment settings to the included MCP files.
 
-Targets ReelsFarm MCP 3.18.0, contract `2026-11-25.1`. The Claude plugin and the ChatGPT app use the directory endpoint, `https://mcp.reelsfarm.com/plugin/mcp`, which offers the reviewed set of tools.
+Targets ReelsFarm MCP 3.19.0, contract `2026-12-03.1`. The ChatGPT app uses the directory endpoint, `https://mcp.reelsfarm.com/plugin/mcp`, which offers the reviewed set of tools. The Claude plugin uses `https://mcp.reelsfarm.com/claude/mcp`: the same reviewed tools without AI image, video, and audio generation, because Anthropic's directory does not list such tools.
 
 New OAuth connections begin in Review mode. The skills require clear user approval before they call the confirmation tool named in the prepared result's `confirmationTool` field. Creator can execute authorized content work immediately. Autopilot can also schedule and publish. The skills read the effective mode and do not confirm an action that already executed.
 
@@ -32,7 +32,9 @@ Video workflows also use the Videos workbench for text-to-video, start and end f
 
 ### Claude
 
-The `claude/` folder is the Claude plugin, listed in Anthropic's directory. It holds a copy of the five skills and connects to the directory endpoint `https://mcp.reelsfarm.com/plugin/mcp`, which has a smaller tool set than the universal endpoint. To load it locally in Claude Code, run `claude --plugin-dir ./claude`.
+The `claude/` folder is the Claude plugin, listed in Anthropic's directory. It holds the slideshow and publishing skills and connects to `https://mcp.reelsfarm.com/claude/mcp`, which has no AI image, video, or audio generation tools. To load it locally in Claude Code, run `claude --plugin-dir ./claude`.
+
+To use every tool in Claude, including image and video generation, add `https://mcp.reelsfarm.com/mcp` as a custom connector instead. The button on https://reelsfarm.com/mcp opens Claude's form with the address filled in.
 
 ### Cursor
 
@@ -59,7 +61,7 @@ npm test
 npm run validate:live
 ```
 
-The local validator checks the manifests, skill structure, asset references, vendor MCP parity, the Claude plugin folder and its skill copies, and public security boundary. To check the Claude plugin with Claude Code, run `claude plugin validate ./claude --strict`. The live check verifies public URLs and the unauthenticated OAuth challenge on both endpoints. It checks each listing against the endpoint it connects to: the root plugin against `/mcp`, and the Claude and ChatGPT directory listings against `/plugin/mcp`, which serves the reviewed version. Every tool a listing's skills name must be on that endpoint's public card, with valid schemas and annotations. It doesn't compare tool counts, because the two endpoints serve different versions on purpose. Set `REELSFARM_MCP_ORIGIN` to run it against another server.
+The local validator checks the manifests, skill structure, asset references, vendor MCP parity, the Claude plugin folder and its skills, and public security boundary. To check the Claude plugin with Claude Code, run `claude plugin validate ./claude --strict`. The live check verifies public URLs and the unauthenticated OAuth challenge on all three endpoints. It checks each listing against the endpoint it connects to: the root plugin against `/mcp`, the ChatGPT directory listing against `/plugin/mcp`, which serves the reviewed version, and the Claude directory plugin against `/claude/mcp`. Every tool a listing's skills name must be on that endpoint's public card, with valid schemas and annotations. It doesn't compare tool counts, because the endpoints serve different tool sets on purpose. Set `REELSFARM_MCP_ORIGIN` to run it against another server.
 
 ## Support and security
 

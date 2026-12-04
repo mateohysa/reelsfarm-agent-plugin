@@ -9,21 +9,17 @@ Publish only approved content to an exact connected account. Always perform acco
 
 ## Tool discovery
 
-Discover the ReelsFarm MCP tools before acting. Start with `reelsfarm_get_account`. Use `reelsfarm_list_connected_accounts` and `reelsfarm_list_social_accounts` to find eligible destinations. Use `reelsfarm_list_videos`, `reelsfarm_list_slideshows`, and `reelsfarm_list_gallery` to resolve the exact content. `reelsfarm_list_videos` accepts a library `category` and returns `totalCount`. A Videos workbench result is a library video; publish it with `contentType: UGC_VIDEO` and the `video.id` from `reelsfarm_get_video_generation_status`. Use `reelsfarm_list_scheduled_posts` and `reelsfarm_get_publish_status` to inspect existing publishing work.
+Discover the ReelsFarm MCP tools before acting. Start with `reelsfarm_get_account`. Use `reelsfarm_list_connected_accounts` and `reelsfarm_list_social_accounts` to find eligible destinations. Use `reelsfarm_list_videos`, `reelsfarm_list_slideshows`, and `reelsfarm_list_gallery_feed` to resolve the exact content. `reelsfarm_list_videos` accepts a library `category` and returns `totalCount`. Use `reelsfarm_list_scheduled_posts` and `reelsfarm_get_publish_status` to inspect existing publishing work.
 
 Never choose an account from a platform name alone when more than one eligible account exists. Ask the user to select the exact account. Social account linking and credential changes remain dashboard-only.
 
 TikTok, YouTube, Instagram (Business or Creator), and Facebook Page accounts connect natively in the dashboard. Scheduler integrations that the user connected also appear in `reelsfarm_list_connected_accounts`. Follow each account's preflight `settingsSchema`.
 
-## ChatGPT follow-ups
-
-In ChatGPT, ReelsFarm app selection applies to one user message. A follow-up that needs another ReelsFarm tool call must select or `@mention` ReelsFarm again. If the current turn has no ReelsFarm tools, do not claim that ReelsFarm lacks the requested capability. Ask the user to select ReelsFarm and resend the action. Discussing an existing result without a new tool call does not require reselection.
-
 ## Connection mode
 
-Read the effective mode from `reelsfarm_get_account` before any mutation. Review returns a prepared confirmation. Creator can execute allowed content work immediately but blocks publishing and automation activation. Autopilot can also execute publishing and automation work within the granted scope and server limits. Use only the actions the user requested. Never change the connection mode to bypass a restriction.
+Read the effective mode from `reelsfarm_get_account` before any mutation. On this endpoint every tool whose name starts with `prepare` only prepares, in every mode: it returns a prepared confirmation, and the action runs only after the user approves it. Other changes, such as editing a slideshow draft, follow the mode: Review returns a prepared confirmation, and Creator or Autopilot can run them at once within the granted scope and server limits. Use only the actions the user requested. Never change the connection mode to bypass a restriction.
 
-For an authorized action with settled inputs and cost, call the prepare tool with one stable `idempotencyKey`. A prepare tool can execute immediately in Creator or Autopilot. If the response contains a `confirmationId`, follow the confirmation section below. If it already executed, continue with its operation or job. Do not request another approval merely because the tool name starts with prepare. Use `dryRun: true` for previews or unresolved inputs.
+For an authorized action with settled inputs and cost, call the prepare tool with one stable `idempotencyKey`. The response contains a `confirmationId`: follow the confirmation section below. Use `dryRun: true` for previews or unresolved inputs.
 
 ## Preparation
 

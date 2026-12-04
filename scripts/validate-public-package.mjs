@@ -18,16 +18,22 @@ const expectedBinaryFiles = new Set([
   'assets/ugc-videos.png',
   'claude/icon.png',
 ]);
-// Claude installs only the claude/ folder, so it carries its own copy of the skills.
+// Claude installs only the claude/ folder, so it carries its own skills. Anthropic's directory does not list
+// AI image, video or audio generation, so the Claude plugin has only the slideshow and publishing skills and
+// connects to /claude/mcp, which leaves the generation tools out.
+const expectedClaudeSkills = ['reelsfarm-publishing', 'reelsfarm-slideshows'];
 const expectedClaudeFiles = [
   '.claude-plugin/plugin.json',
   '.mcp.json',
   'LICENSE',
   'README.md',
   'icon.png',
-  ...expectedSkills.map((skill) => `skills/${skill}/SKILL.md`),
+  ...expectedClaudeSkills.map((skill) => `skills/${skill}/SKILL.md`),
 ].map((file) => `claude/${file}`);
 const directoryEndpoint = 'https://mcp.reelsfarm.com/plugin/mcp';
+const claudeEndpoint = 'https://mcp.reelsfarm.com/claude/mcp';
+// Tool names and words the Claude plugin text must not use: the Claude endpoint has no such tools.
+const claudeExcluded = /reelsfarm_(?:prepare_generate_(?:avatar|video|hook|ugc_video|product_scene)|prepare_batch_generate_avatars|list_avatars|list_gallery\b|find_image_examples|show_video_examples|list_image_templates|list_avatar_templates|get_generation_pricing|list_prompt_templates|save_prompt|\w*automation|\w*slideshow_format|\w*slideshow_batch|get_video_generation_status)|ChatGPT/;
 const ignoredDirectories = new Set(['.git', 'node_modules']);
 const errors = [];
 
@@ -135,7 +141,7 @@ const plugin = JSON.parse(await fs.readFile(path.join(root, 'plugin.json'), 'utf
 const portableMcp = JSON.parse(await fs.readFile(path.join(root, 'mcp.json'), 'utf8'));
 const vendorMcp = JSON.parse(await fs.readFile(path.join(root, '.mcp.json'), 'utf8'));
 assert.equal(plugin.name, 'reelsfarm');
-assert.equal(plugin.version, '1.0.11');
+assert.equal(plugin.version, '1.0.12');
 assert.equal(plugin.license, 'MIT');
 assert.deepEqual(plugin.extensions?.['com.openai']?.interface?.capabilities, ['Read', 'Write']);
 assert.equal(plugin.extensions?.['com.openai']?.interface?.category, 'Productivity');
@@ -220,13 +226,15 @@ assert.equal(claudePlugin.name, plugin.name);
 assert.equal(claudePlugin.version, plugin.version);
 assert.equal(claudePlugin.license, plugin.license);
 assert.equal(claudePlugin.icon, './icon.png');
-assert.deepEqual(claudeMcp, { mcpServers: { reelsfarm: { type: 'http', url: directoryEndpoint } } });
-for (const file of ['LICENSE', ...expectedSkills.map((skill) => `skills/${skill}/SKILL.md`)]) {
-  const [shared, copy] = await Promise.all([
-    fs.readFile(path.join(root, file), 'utf8'),
-    fs.readFile(path.join(root, 'claude', file), 'utf8'),
-  ]);
-  assert.equal(copy, shared, `claude/${file} must match ${file}`);
+assert.deepEqual(claudeMcp, { mcpServers: { reelsfarm: { type: 'http', url: claudeEndpoint } } });
+assert.equal(
+  await fs.readFile(path.join(root, 'claude', 'LICENSE'), 'utf8'),
+  await fs.readFile(path.join(root, 'LICENSE'), 'utf8'),
+  'claude/LICENSE must match LICENSE',
+);
+for (const file of ['README.md', '.claude-plugin/plugin.json', ...expectedClaudeSkills.map((skill) => `skills/${skill}/SKILL.md`)]) {
+  const source = await fs.readFile(path.join(root, 'claude', file), 'utf8');
+  assert.doesNotMatch(source, claudeExcluded, `claude/${file} names a tool or client the Claude plugin does not have`);
 }
 
 if (errors.length > 0) {
