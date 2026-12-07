@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.14 - 2026-12-07
+
+- Targets ReelsFarm MCP 3.20.0 and contract `2026-12-07.1`.
+- Every skill passes what the user promotes to `reelsfarm_get_account` as `topic` when the user said it. For an account without a plan, that result shows a card with slideshows from the ReelsFarm library for products like the user's.
+- Without a plan, the slideshow skill no longer calls `reelsfarm_find_slideshow_templates` again after that card: it says in one sentence that making one needs a plan.
+
 ## 1.0.13 - 2026-12-04
 
 - The Claude plugin icon moves to `claude/.claude-plugin/icon.png`, where the Claude plugin directory looks for it. The icon itself does not change.

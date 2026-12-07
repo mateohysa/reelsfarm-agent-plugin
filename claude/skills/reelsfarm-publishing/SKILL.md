@@ -9,7 +9,7 @@ Publish only approved content to an exact connected account. Always perform acco
 
 ## Tool discovery
 
-Discover the ReelsFarm MCP tools before acting. Start with `reelsfarm_get_account`. Use `reelsfarm_list_connected_accounts` and `reelsfarm_list_social_accounts` to find eligible destinations. Use `reelsfarm_list_videos`, `reelsfarm_list_slideshows`, and `reelsfarm_list_gallery_feed` to resolve the exact content. `reelsfarm_list_videos` accepts a library `category` and returns `totalCount`. Use `reelsfarm_list_scheduled_posts` and `reelsfarm_get_publish_status` to inspect existing publishing work.
+Discover the ReelsFarm MCP tools before acting. Start with `reelsfarm_get_account` (pass what the user promotes as `topic` when they said it). Use `reelsfarm_list_connected_accounts` and `reelsfarm_list_social_accounts` to find eligible destinations. Use `reelsfarm_list_videos`, `reelsfarm_list_slideshows`, and `reelsfarm_list_gallery_feed` to resolve the exact content. `reelsfarm_list_videos` accepts a library `category` and returns `totalCount`. Use `reelsfarm_list_scheduled_posts` and `reelsfarm_get_publish_status` to inspect existing publishing work.
 
 Never choose an account from a platform name alone when more than one eligible account exists. Ask the user to select the exact account. Social account linking and credential changes remain dashboard-only.
 
