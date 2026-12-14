@@ -7,6 +7,7 @@
 - The Claude plugin's description and README lead with what users ask and get: library videos and slideshows that fit their product, their own version saved in ReelsFarm, slideshows, and publishing. Browsing is free; the README no longer says a plan is needed to start.
 - A new Claude skill, content ideas: `reelsfarm_get_account` with `topic` and `format` first, `reelsfarm_show_video_examples` (library videos only on Claude, with an honest `match`) and `reelsfarm_find_slideshow_templates` for more, and `reelsfarm_make_from_example` for "make my version", pressed on a card or typed in the chat. Without a plan, or for a video, it saves a draft in ReelsFarm and returns a link.
 - The slideshow skill calls the make tools also without a plan (they save a draft with a link instead of answering that a plan is needed), and calls the queue only when asked.
+- The root skills (the ChatGPT app and the root plugin) follow MCP 3.22.0 too: without a plan the make tools save a draft in ReelsFarm and return a link, so the skills no longer stop with "making one needs a plan". The video skill shows library videos that fit the user's business with `reelsfarm_show_video_examples` (`show: styles` for the style clips) and makes the user's version of one with `reelsfarm_make_from_example`. The price and queue tools run only when the user asks about prices or waiting jobs.
 
 ## 1.0.14 - 2026-12-07
 
