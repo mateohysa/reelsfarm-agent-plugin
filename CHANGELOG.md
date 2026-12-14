@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.15 - 2026-12-14
+
+- Targets ReelsFarm MCP 3.22.0 and contract `2026-12-14.1`.
+- The Claude plugin icon goes back to `claude/icon.png`, where the live version keeps it: the directory refused 1.0.14 because its icon had moved. The icon itself does not change.
+- The Claude plugin's description and README lead with what users ask and get: library videos and slideshows that fit their product, their own version saved in ReelsFarm, slideshows, and publishing. Browsing is free; the README no longer says a plan is needed to start.
+- A new Claude skill, content ideas: `reelsfarm_get_account` with `topic` and `format` first, `reelsfarm_show_video_examples` (library videos only on Claude, with an honest `match`) and `reelsfarm_find_slideshow_templates` for more, and `reelsfarm_make_from_example` for "make my version", pressed on a card or typed in the chat. Without a plan, or for a video, it saves a draft in ReelsFarm and returns a link.
+- The slideshow skill calls the make tools also without a plan (they save a draft with a link instead of answering that a plan is needed), and calls the queue only when asked.
+
 ## 1.0.14 - 2026-12-07
 
 - Targets ReelsFarm MCP 3.20.0 and contract `2026-12-07.1`.

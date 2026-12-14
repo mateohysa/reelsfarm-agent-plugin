@@ -16,24 +16,26 @@ const expectedBinaryFiles = new Set([
   'assets/product-studio.png',
   'assets/slideshows.png',
   'assets/ugc-videos.png',
-  'claude/.claude-plugin/icon.png',
+  'claude/icon.png',
 ]);
 // Claude installs only the claude/ folder, so it carries its own skills. Anthropic's directory does not list
-// AI image, video or audio generation, so the Claude plugin has only the slideshow and publishing skills and
-// connects to /claude/mcp, which leaves the generation tools out.
-const expectedClaudeSkills = ['reelsfarm-publishing', 'reelsfarm-slideshows'];
+// AI image, video or audio generation, so the Claude plugin has the content ideas, slideshow and publishing skills
+// and connects to /claude/mcp, which leaves the generation tools out. Its content ideas show library videos and save
+// the user's version as a draft in ReelsFarm; nothing is generated in Claude.
+const expectedClaudeSkills = ['reelsfarm-content-ideas', 'reelsfarm-publishing', 'reelsfarm-slideshows'];
 const expectedClaudeFiles = [
   '.claude-plugin/plugin.json',
   '.mcp.json',
   'LICENSE',
   'README.md',
-  '.claude-plugin/icon.png',
+  // Where the live version keeps it: Anthropic's check refuses a version whose images differ from the live one.
+  'icon.png',
   ...expectedClaudeSkills.map((skill) => `skills/${skill}/SKILL.md`),
 ].map((file) => `claude/${file}`);
 const directoryEndpoint = 'https://mcp.reelsfarm.com/plugin/mcp';
 const claudeEndpoint = 'https://mcp.reelsfarm.com/claude/mcp';
 // Tool names and words the Claude plugin text must not use: the Claude endpoint has no such tools.
-const claudeExcluded = /reelsfarm_(?:prepare_generate_(?:avatar|video|hook|ugc_video|product_scene)|prepare_batch_generate_avatars|list_avatars|list_gallery\b|find_image_examples|show_video_examples|list_image_templates|list_avatar_templates|get_generation_pricing|list_prompt_templates|save_prompt|\w*automation|\w*slideshow_format|\w*slideshow_batch|get_video_generation_status)|ChatGPT/;
+const claudeExcluded = /reelsfarm_(?:prepare_generate_(?:avatar|video|hook|ugc_video|product_scene)|prepare_batch_generate_avatars|list_avatars|list_gallery\b|find_image_examples|list_image_templates|list_avatar_templates|get_generation_pricing|list_prompt_templates|save_prompt|\w*automation|\w*slideshow_format|\w*slideshow_batch|get_video_generation_status)|ChatGPT/;
 const ignoredDirectories = new Set(['.git', 'node_modules']);
 const errors = [];
 
@@ -101,7 +103,7 @@ function findForbiddenText(source, relative) {
 }
 
 // The Claude icon is the same 500 px rounded logo as the ChatGPT listing and the MCP server icon.
-const minimumImageSize = (relative) => (relative === 'claude/.claude-plugin/icon.png' ? 500 : 512);
+const minimumImageSize = (relative) => (relative === 'claude/icon.png' ? 500 : 512);
 
 function validatePng(bytes, relative) {
   const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
@@ -141,7 +143,7 @@ const plugin = JSON.parse(await fs.readFile(path.join(root, 'plugin.json'), 'utf
 const portableMcp = JSON.parse(await fs.readFile(path.join(root, 'mcp.json'), 'utf8'));
 const vendorMcp = JSON.parse(await fs.readFile(path.join(root, '.mcp.json'), 'utf8'));
 assert.equal(plugin.name, 'reelsfarm');
-assert.equal(plugin.version, '1.0.14');
+assert.equal(plugin.version, '1.0.15');
 assert.equal(plugin.license, 'MIT');
 assert.deepEqual(plugin.extensions?.['com.openai']?.interface?.capabilities, ['Read', 'Write']);
 assert.equal(plugin.extensions?.['com.openai']?.interface?.category, 'Productivity');
@@ -225,7 +227,7 @@ assert.deepEqual(
 assert.equal(claudePlugin.name, plugin.name);
 assert.equal(claudePlugin.version, plugin.version);
 assert.equal(claudePlugin.license, plugin.license);
-assert.equal(claudePlugin.icon, './.claude-plugin/icon.png');
+assert.equal(claudePlugin.icon, './icon.png');
 assert.deepEqual(claudeMcp, { mcpServers: { reelsfarm: { type: 'http', url: claudeEndpoint } } });
 assert.equal(
   await fs.readFile(path.join(root, 'claude', 'LICENSE'), 'utf8'),

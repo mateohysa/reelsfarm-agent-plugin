@@ -1,28 +1,33 @@
 # ReelsFarm
 
-ReelsFarm creates short-form social content. Use this plugin to write, design, and export slideshows with ReelsFarm, then schedule or publish approved posts to the social accounts you connected in ReelsFarm.
+See which short videos and slideshows work for products like yours, then turn the one you like into your own post with ReelsFarm.
 
-## What the plugin includes
+## Ask Claude things like
 
-Two skills guide Claude through each workflow:
+- "Show me video ads that work for my candle brand."
+- "What should I post for my language learning app?"
+- "Make my version of the second one, for my bakery."
+- "Write a five-slide slideshow about morning routines and export it."
+- "Schedule it for Friday at 9 on my connected account."
 
-- **Slideshows**: find slideshow templates, write and revise slide text, recreate a public photo slideshow for your product, and render and export the slideshow.
-- **Publishing**: check a post against each platform's rules, then schedule it or publish it now.
+## What you get
 
-Claude can also manage your products, your media library and collections, and your Trash.
+- **Ideas that already worked.** Claude searches the ReelsFarm library of short videos and slideshows and shows the ones that fit your product or niche, with their views, the angle they take and how they are made. When the library has nothing for your kind of business yet, Claude says so and shows formats that work for any business. Browsing is free on every ReelsFarm account.
+- **Your own version, one click away.** Press Make my version on a card, or ask Claude. ReelsFarm saves the request in your account, and the link opens it in ReelsFarm with everything filled in, where you finish it.
+- **Slideshows, written and exported.** Claude writes and revises slide text, recreates a library slideshow for your product, and exports the slides.
+- **Posts, scheduled or published.** Claude checks a post against each platform's rules, then schedules it or publishes it on the social accounts you connected in ReelsFarm.
+
+## Plans
+
+Browsing videos and slideshows and saving your version are free. Making a slideshow, exporting it and publishing need a ReelsFarm plan. Claude shows the price on a card, and nothing runs or costs credits until you approve it.
 
 ## How it works
 
 The plugin adds one remote MCP server: `https://mcp.reelsfarm.com/claude/mcp`. When you connect, Claude opens the ReelsFarm sign-in page, and you approve access with OAuth. The plugin stores no keys and runs no code on your computer.
 
-Claude sends ReelsFarm the prompts, settings, and saved media you choose for each task. ReelsFarm writes slide text with its AI model providers, places your photos and the photos it finds on the slides, and keeps the result in your ReelsFarm library. This plugin does not generate images, video, or audio with AI. ReelsFarm posts to a social account only when you ask, using the accounts you connected in ReelsFarm.
+Claude sends ReelsFarm the requests, settings and saved media you choose for each task. ReelsFarm writes slide text with its AI model providers, places your photos and photos it finds on the slides, and keeps the result in your ReelsFarm library. This plugin does not generate images, video or audio with AI. ReelsFarm posts to a social account only when you ask, using the accounts you connected in ReelsFarm.
 
-Each paid action, schedule, or publish is prepared first and runs only after you approve it, in every connection mode. New connections start in Review mode. In your ReelsFarm account settings you can choose Creator or Autopilot mode, which let Claude make other changes, such as editing a slideshow draft, without a separate approval.
-
-## Requirements
-
-- A ReelsFarm account with an active plan.
-- A connected social account for scheduling and publishing.
+Each paid action, schedule or publish is prepared first and runs only after you approve it. New connections start in Review mode. In your ReelsFarm account settings you can choose Creator or Autopilot mode, which let Claude make other changes, such as editing a slideshow draft, without a separate approval.
 
 ## Links
 
