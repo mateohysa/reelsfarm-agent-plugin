@@ -6,20 +6,20 @@ See which short videos and slideshows work for products like yours, then turn th
 
 - "Show me video ads that work for my candle brand."
 - "What should I post for my language learning app?"
-- "Make my version of the second one, for my bakery."
+- "Make my version of that slideshow for my bakery."
 - "Write a five-slide slideshow about morning routines and export it."
 - "Schedule it for Friday at 9 on my connected account."
 
 ## What you get
 
 - **Ideas that already worked.** Claude searches the ReelsFarm library of short videos and slideshows and shows the ones that fit your product or niche, with their views, the angle they take and how they are made. When the library has nothing for your kind of business yet, Claude says so and shows formats that work for any business. Browsing is free on every ReelsFarm account.
-- **Your own version, one click away.** Press Make my version on a card, or ask Claude. ReelsFarm saves the request in your account, and the link opens it in ReelsFarm with everything filled in, where you finish it.
+- **Your own slideshow, one click away.** Press Make my version on a slideshow, or ask Claude. With a plan, Claude prepares it for your approval. Without one, ReelsFarm saves the request in your account, and the link opens it in ReelsFarm with everything filled in. Each video opens its page on reelsfarm.com.
 - **Slideshows, written and exported.** Claude writes and revises slide text, recreates a library slideshow for your product, and exports the slides.
 - **Posts, scheduled or published.** Claude checks a post against each platform's rules, then schedules it or publishes it on the social accounts you connected in ReelsFarm.
 
 ## Plans
 
-Browsing videos and slideshows and saving your version are free. Making a slideshow, exporting it and publishing need a ReelsFarm plan. Claude shows the price on a card, and nothing runs or costs credits until you approve it.
+Browsing videos and slideshows and saving a slideshow request are free. Making a slideshow, exporting it and publishing need a ReelsFarm plan. Claude shows the price on a card, and nothing runs or costs credits until you approve it.
 
 ## How it works
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.16 - 2026-12-14
+
+- The Claude directory refused 1.0.15 under its media policy ("Drafts generation jobs your service renders"): Make my version of a library video saved a draft of an AI video job. In the Claude plugin, library videos now play in the card and open their page on reelsfarm.com (View in ReelsFarm), and Make my version makes slideshows only. The content ideas skill, the README and the description say so. The ReelsFarm server serves the matching Claude views and tool text.
+
 ## 1.0.15 - 2026-12-14
 
 - Targets ReelsFarm MCP 3.22.0 and contract `2026-12-14.1`.
