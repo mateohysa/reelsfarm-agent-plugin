@@ -25,9 +25,18 @@ Browsing videos and slideshows and saving a slideshow request are free. Making a
 
 The plugin adds one remote MCP server: `https://mcp.reelsfarm.com/claude/mcp`. When you connect, Claude opens the ReelsFarm sign-in page, and you approve access with OAuth. The plugin stores no keys and runs no code on your computer.
 
-Claude sends ReelsFarm the requests, settings and saved media you choose for each task. ReelsFarm writes slide text with its AI model providers, places your photos and photos it finds on the slides, and keeps the result in your ReelsFarm library. This plugin does not generate images, video or audio with AI. ReelsFarm posts to a social account only when you ask, using the accounts you connected in ReelsFarm.
+Claude sends ReelsFarm the requests, settings and saved media you choose for each task. ReelsFarm has other AI models write slide text (see below), places your photos and photos it finds on the slides, and keeps the result in your ReelsFarm library. This plugin does not generate images, video or audio with AI. ReelsFarm posts to a social account only when you ask, using the accounts you connected in ReelsFarm.
 
 Each paid action, schedule or publish is prepared first and runs only after you approve it. New connections start in Review mode. In your ReelsFarm account settings you can choose Creator or Autopilot mode, which let Claude make other changes, such as editing a slideshow draft, without a separate approval.
+
+## Other AI models that write part of the answer
+
+Some ReelsFarm tools pass your request to another AI model, and that model writes part of the result that Claude shows you. Claude writes its own replies.
+
+- **DeepSeek** runs the model that writes and revises slide text, writes the text of a recreated slideshow for your product, and picks the text style. It is DeepSeek's Flash model, which DeepSeek runs.
+- **Google** runs the Gemini models that read a slideshow you recreate, place the text on the slides, and write a product's name and description from its photos or its product page. They run on Google Cloud (Vertex AI).
+
+The search for videos and slideshows ranks library examples with Cloudflare Workers AI and writes no text. ReelsFarm sends these providers only what the task needs: your request, the slide text, your product details and the photos for that task.
 
 ## Links
 
