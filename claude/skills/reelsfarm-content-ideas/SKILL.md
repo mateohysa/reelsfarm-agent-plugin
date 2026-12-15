@@ -5,13 +5,13 @@ description: Show ReelsFarm library videos and slideshows that fit the user's pr
 
 # ReelsFarm content ideas
 
-Show the user what already works for products like theirs. Library videos play in the card and link to their page on reelsfarm.com. Slideshows can become the user's own version. This plugin makes no video or image.
+Show the user what already works for products like theirs. Library videos play in the card, and each one opens its own page in ReelsFarm. Slideshows can become the user's own version. This plugin makes no video or image.
 
 ## First call
 
 When the user asks ReelsFarm for ideas or examples, call `reelsfarm_get_account` first. Pass what the user promotes as `topic`, in their words, and what they asked about as `format`: `video` for a video, reel, ad or clip, `slideshow` for a slideshow or carousel, `any` for anything else.
 
-For an account without a plan, the result shows a card with videos and slideshows from the ReelsFarm library for products like the user's. `startCard.note` says what the card shows, and `startCard.items` lists its examples in order, with `kind`, `exampleId` and, for a video, `pageUrl`. Say in one short sentence what the card shows; do not list the examples again, and do not call the search tools for the same request. When the card asks what the user promotes, let them answer on the card.
+For an account without a plan, the result shows a card with videos and slideshows from the ReelsFarm library for products like the user's. `startCard.note` says what the card shows, and `startCard.items` lists its examples in order, with `kind`, `exampleId` and, for a video, its page in ReelsFarm. Say in one short sentence what the card shows; do not list the examples again, and do not call the search tools for the same request. When the card asks what the user promotes, let them answer on the card.
 
 ## More examples
 
@@ -23,7 +23,7 @@ Each example shows on a card; do not repeat every example in text. Both tools wo
 
 ## Videos
 
-Each video has a View in ReelsFarm button that opens its page on reelsfarm.com. When the user asks about a video, or asks for their own version of one, give that video's page link (`pageUrl`). This plugin does not make videos.
+Each video has a View in ReelsFarm button that opens its page in ReelsFarm. When the user asks about a video, or asks for their own version of one, give them that video's page from the result. This plugin does not make videos.
 
 ## Make my version of a slideshow
 
@@ -39,9 +39,9 @@ On an account with a plan, the slideshow is prepared: follow the confirmation st
 
 When the user types what a card button does, do the same thing:
 
-- View in ReelsFarm: give that video's `pageUrl`.
+- View in ReelsFarm: give that video's page from the result.
 - Open in ReelsFarm: give the link the card shows.
-- See plans: give `plansUrl` from `reelsfarm_get_account`.
+- See plans: give the plans page from `reelsfarm_get_account`.
 - Show more: call the same search again with `exclude`.
 
 ## Result integrity

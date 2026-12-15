@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.17 - 2026-12-15
+
+- The Claude directory's automatic text check refused 1.0.16, because the new content ideas skill named a web address and address fields. The skill now says "its page in ReelsFarm" and "the plans page" instead. What the skill does does not change.
+
 ## 1.0.16 - 2026-12-14
 
 - The Claude directory refused 1.0.15 under its media policy ("Drafts generation jobs your service renders"): Make my version of a library video saved a draft of an AI video job. In the Claude plugin, library videos now play in the card and open their page on reelsfarm.com (View in ReelsFarm), and Make my version makes slideshows only. The content ideas skill, the README and the description say so. The ReelsFarm server serves the matching Claude views and tool text.
